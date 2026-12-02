@@ -525,3 +525,56 @@ a.link-row:hover { color: var(--gold); padding-left: 5px; }
   .gfx-review-txt { fill: var(--gold); }
   .gfx-step-ic, .gfx-icon-tile { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+
+/* ---------- Books Health Check (/health-check/) ---------- */
+.hc-quiz, .hc-results { max-width: 760px; margin: 0 auto 60px; }
+.hc-q { border: 1px solid var(--border); margin: 0 0 14px; padding: 22px 24px; }
+.hc-q legend { float: left; width: 100%; padding: 0; margin-bottom: 14px; font-weight: 600; color: var(--ink); line-height: 1.45; }
+.hc-q legend + * { clear: both; }
+.hc-num { display: inline-block; min-width: 2.2em; color: var(--gold); font-weight: 800; font-size: .85rem; letter-spacing: 1px; }
+.hc-opts { display: flex; flex-wrap: wrap; gap: 10px; }
+.hc-opts label { cursor: pointer; }
+.hc-opts input { position: absolute; opacity: 0; pointer-events: none; }
+.hc-opts span { display: inline-block; padding: 9px 20px; border: 1px solid var(--border); border-radius: 999px; font-size: .92rem; font-weight: 600; color: var(--muted); background: #fff; transition: all .15s; }
+.hc-opts input:checked + span { background: var(--gradient); border-color: transparent; color: #fff; }
+.hc-opts input:focus-visible + span { box-shadow: 0 0 0 3px rgba(142,115,56,.25); }
+.hc-missing { border-color: #c0392b; }
+.hc-error { color: #c0392b; font-weight: 600; text-align: center; }
+.hc-submit { text-align: center; margin-top: 24px; }
+.hc-score { text-align: center; }
+.hc-score .lead { margin: 0 auto 26px; }
+.hc-score .hc-big { margin: 6px 0 0; font-size: 4rem; font-weight: 800; line-height: 1; color: var(--ink); }
+.hc-of { font-size: 1.4rem; color: var(--muted); font-weight: 600; margin-left: 6px; }
+.hc-score h2 { margin: 10px 0 8px; }
+.hc-areas { display: grid; gap: 12px; text-align: left; max-width: 520px; margin: 0 auto; }
+.hc-area { display: grid; grid-template-columns: 110px 1fr 44px; gap: 12px; align-items: center; font-size: .85rem; }
+.hc-area-name { font-weight: 700; color: var(--ink); }
+.hc-bar { height: 8px; border-radius: 99px; background: #eee; overflow: hidden; }
+.hc-fill { display: block; height: 100%; width: 0; background: var(--gradient); border-radius: 99px; transition: width .6s ease; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.hc-area-pts { color: var(--muted); text-align: right; font-weight: 600; }
+.hc-fixes { margin: 40px 0; }
+.hc-fixes ol { padding-left: 20px; display: grid; gap: 12px; }
+.hc-fixes li { color: var(--text); line-height: 1.55; }
+.hc-tag { display: inline-block; font-size: .68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; padding: 2px 8px; border-radius: 4px; background: var(--cream); color: var(--gold); margin-right: 4px; }
+.hc-tag-no { background: var(--ink); color: #fff; }
+.hc-next { margin-top: 20px; }
+.hc-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.hc-send h2 { font-size: 1.3rem; margin-top: 0; }
+.hc-sent { font-weight: 600; color: var(--gold); }
+.hc-note { text-align: center; max-width: 760px; margin: 0 auto 40px; font-size: .85rem; }
+@media (max-width: 600px) {
+  .hc-q { padding: 18px; }
+  .hc-score .hc-big { font-size: 3.2rem; }
+  .hc-area { grid-template-columns: 84px 1fr 40px; }
+}
+@media print {
+  .hc-quiz, .hc-actions, .hc-send, .hc-submit { display: none !important; }
+  .hc-results { margin-bottom: 0; }
+  .hc-score, .hc-fixes li { break-inside: avoid; }
+}
+
+/* Health Check promo card in the Library and guides */
+.hc-promo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; background: var(--cream); border: 1px solid var(--border); border-radius: 12px; padding: 24px 28px; margin: 30px 0; }
+.hc-promo h3 { margin: 0 0 4px; font-size: 1.15rem; }
+.hc-promo p { margin: 0; color: var(--muted); font-size: .95rem; }
+@media print { .hc-promo { display: none; } }
