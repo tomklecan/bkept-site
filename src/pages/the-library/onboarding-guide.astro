@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import CallBand from '../../components/CallBand.astro';
+import KeepReading from '../../components/KeepReading.astro';
 ---
 <Base title="Starting With a New Bookkeeper: What to Expect" article={{ published: '2026-10-13', section: 'Guides' }} description="What to expect when you start with a new bookkeeper or catch up on books that are behind: documents to gather, questions you'll answer, and timing.">
   <div class="container">
@@ -29,9 +30,9 @@ import CallBand from '../../components/CallBand.astro';
       <h2>Onboarding or Cleanup</h2>
       <p>There are two common starting points, and the work is similar for both.</p>
       <h3>Onboarding</h3>
-      <p>Your books are current, or close to it, and you are moving to a new bookkeeper. The work is to review what's there, confirm the balances are right, fix anything that was set up poorly, and put a monthly routine in place.</p>
+      <p>Your books are current, or close to it, and you are moving to a new bookkeeper. The work is to review what's there, confirm the balances are right, fix anything that was set up poorly, and put a <a href="/the-library/month-end-close/">monthly routine</a> in place.</p>
       <h3>Cleanup</h3>
-      <p>Your books are behind, incomplete or unreliable. Months of transactions need to be recorded or corrected, and every account needs to be reconciled to its statements before the monthly routine can begin. A cleanup asks more of the owner, because there are more transactions to explain and the details are older and harder to remember.</p>
+      <p>Your books are behind, incomplete or unreliable (see the <a href="/the-library/books-need-cleanup/">signs your books need a cleanup</a>). Months of transactions need to be recorded or corrected, and every account needs to be reconciled to its statements before the monthly routine can begin. A cleanup asks more of the owner, because there are more transactions to explain and the details are older and harder to remember.</p>
       <p>Many engagements are both: an onboarding with a few months of catch-up attached.</p>
 
       <h2>What to Gather</h2>
@@ -146,5 +147,6 @@ import CallBand from '../../components/CallBand.astro';
       <p class="muted small-note">This guide is general information about the onboarding process. The documents and time needed for your business will depend on its size, structure and the condition of its records.</p>
     </article>
   </div>
+  <KeepReading current="onboarding-guide" />
   <CallBand title="Ready to get started?" text="A 20-minute call with Tom. Tell us where your books stand today, and we'll walk you through what onboarding or a cleanup would look like for your business." />
 </Base>

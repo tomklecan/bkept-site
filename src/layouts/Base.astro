@@ -18,6 +18,17 @@ const { title, description = site.defaultDescription, noindex = false, bare = fa
 const fullTitle = title ? `${title} | bkept` : site.defaultTitle;
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const ogImage = new URL('/og-image.jpg', site.url).href;
+// Breadcrumbs for guides and case studies (Home > Library or Results > page).
+const section = Astro.url.pathname.startsWith('/results/') ? { name: 'Results', path: '/results/' } : { name: 'The Library', path: '/the-library/' };
+const breadcrumbSchema = article && {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: site.url + '/' },
+    { '@type': 'ListItem', position: 2, name: section.name, item: new URL(section.path, site.url).href },
+    { '@type': 'ListItem', position: 3, name: title, item: canonical },
+  ],
+};
 const articleSchema = article && {
   '@context': 'https://schema.org',
   '@type': 'Article',
@@ -53,6 +64,14 @@ const articleSchema = article && {
       window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
       plausible.init()
     </script>}
+    {import.meta.env.PROD && <script is:inline define:vars={{ introCallUrl: site.introCallUrl }}>
+      // Counts clicks on any "Book a Call" button as the "Intro Call Click" goal in Plausible,
+      // with the page it came from, so we can see which pages produce calls.
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href]');
+        if (a && a.href === introCallUrl) plausible('Intro Call Click', { props: { page: location.pathname } });
+      });
+    </script>}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -67,6 +86,7 @@ const articleSchema = article && {
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
+    {breadcrumbSchema && <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />}
     {articleSchema && <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />}
   </head>
   <body>

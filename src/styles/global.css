@@ -431,6 +431,12 @@ a.link-row:hover { color: var(--gold); padding-left: 5px; }
 .case-card-link { margin-top: auto; padding-top: 10px; font-weight: 700; color: var(--gold); }
 .more-cases { border-top: 1px solid #eee; }
 
+/* "Keep Reading" links at the foot of guides and case studies */
+.keep-reading { border-top: 1px solid #eee; }
+.keep-reading-more { margin-top: 20px; color: var(--muted); }
+.keep-reading-more a { font-weight: 600; }
+@media print { .keep-reading, .more-cases { display: none; } }
+
 /* ---------- Graphics: inline SVG visuals that break up long text ---------- */
 .gfx-kicker { display: block; font-size: .68rem; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); }
 .gfx-axis { font: 600 11px var(--font); fill: var(--muted); }

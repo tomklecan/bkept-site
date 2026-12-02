@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import CallBand from '../../components/CallBand.astro';
+import KeepReading from '../../components/KeepReading.astro';
 ---
 <Base title="Year-End Books Cleanup: Catching Up a Year in One Month" article={{ published: '2026-12-01', section: 'Guides' }} description="What a year-end bookkeeping cleanup involves, whether a year of books can be caught up in one month, how much owner time it takes, and how to start the new year clean.">
   <div class="container">
@@ -130,5 +131,6 @@ import CallBand from '../../components/CallBand.astro';
       <p class="muted small-note">This guide is general information about catching up on bookkeeping. It is not tax advice. Timelines and owner time vary with the number of accounts, transaction volume and the condition of the records.</p>
     </article>
   </div>
+  <KeepReading current="year-end-cleanup" />
   <CallBand title="Behind on this year's books?" text="A 20-minute call with Tom. Tell us where your books stand and when your CPA needs them, and we'll tell you plainly what's realistic." />
 </Base>

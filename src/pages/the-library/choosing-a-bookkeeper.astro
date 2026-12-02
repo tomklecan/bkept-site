@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import CallBand from '../../components/CallBand.astro';
+import KeepReading from '../../components/KeepReading.astro';
 ---
 <Base title="How to Choose a Bookkeeper: Questions to Ask" article={{ published: '2026-10-13', section: 'Guides' }} description="Questions to ask any bookkeeper or bookkeeping firm before you hire: who does the work, what the monthly process includes, who owns your books, and pricing.">
   <div class="container">
@@ -41,9 +42,9 @@ import CallBand from '../../components/CallBand.astro';
 
       <h2>Questions About the Work</h2>
       <ul>
-        <li><strong>What exactly happens every month?</strong> Ask for the steps. A complete answer includes recording all transactions, reconciling every bank, credit card and loan account, adjusting entries, a review, and delivered reports.</li>
+        <li><strong>What exactly happens every month?</strong> Ask for the steps. A <a href="/the-library/month-end-close/">complete answer</a> includes recording all transactions, reconciling every bank, credit card and loan account, adjusting entries, a review, and delivered reports.</li>
         <li><strong>By what date will my books be closed each month?</strong> A firm with a real process will name a date. "As soon as we can" is not a date.</li>
-        <li><strong>What reports will I receive?</strong> At a minimum, a Profit and Loss, Balance Sheet and Cash Flow Statement. Ask whether a written summary or a review meeting comes with them.</li>
+        <li><strong>What reports will I receive?</strong> At a minimum, a Profit and Loss, Balance Sheet and Cash Flow Statement. Ask whether a written summary or a review meeting comes with them. (<a href="/sample-memo/">Here is what ours looks like.</a>)</li>
         <li><strong>Who reviews the work?</strong> Ask whether someone other than the person who did the work checks it before it reaches you.</li>
         <li><strong>How do you handle transactions you can't identify?</strong> The right answer is that they ask you. The wrong answer is that they make their best guess or leave it in "Uncategorized."</li>
         <li><strong>What isn't included?</strong> Payroll, sales tax filings, bill pay, invoicing, 1099s and tax returns are often separate. Know where the line is.</li>
@@ -111,5 +112,6 @@ import CallBand from '../../components/CallBand.astro';
       <p class="muted small-note">This guide is general information to help owners compare bookkeeping providers. The right fit depends on your business's size, industry and needs.</p>
     </article>
   </div>
+  <KeepReading current="choosing-a-bookkeeper" />
   <CallBand title="Ask us the same questions." text="A 20-minute call with Tom. Bring this list, and we'll answer every question on it plainly, including whether we're the right fit for your business." />
 </Base>

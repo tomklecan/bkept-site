@@ -3,14 +3,8 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import { media } from '../data/media';
 import CallBand from '../components/CallBand.astro';
+import { guides, guideHref } from '../data/guides';
 
-const guides = [
-  { icon: 'route', name: 'Starting With a New Bookkeeper', desc: 'What to gather, what you will be asked, and how much of your time onboarding or a cleanup really takes.', href: '/the-library/onboarding-guide/' },
-  { icon: 'calendar', name: 'Month-End Close, Explained', desc: 'What a real monthly close includes, why it should be done by a set date, and what you should receive.', href: '/the-library/month-end-close/' },
-  { icon: 'tools', name: 'Signs Your Books Need a Cleanup', desc: 'The common signs your books are behind or unreliable, what a cleanup involves, and a short self-check.', href: '/the-library/books-need-cleanup/' },
-  { icon: 'target', name: 'Year-End Cleanup', desc: 'Catching up a year of books, what one month can realistically cover, and how much of your time it takes.', href: '/the-library/year-end-cleanup/' },
-  { icon: 'message', name: 'Choosing a Bookkeeper', desc: 'The questions to ask any bookkeeper or firm before you hire them, and the warning signs to watch for.', href: '/the-library/choosing-a-bookkeeper/' },
-] as const;
 
 const groups = [
   { title: 'Financial Models', accent: 'top-gold', items: [
@@ -42,7 +36,7 @@ const groups = [
               <h3>{i.name}</h3>
               <p>{i.desc}</p>
             </div>
-            <a href={i.href} class="download">Read the Guide</a>
+            <a href={guideHref(i.slug)} class="download">Read the Guide</a>
           </div>
         ))}
       </div>
