@@ -1,0 +1,31 @@
+---
+// "Keep Reading" links at the foot of each guide and case study.
+// Gives readers a next step besides leaving, and helps search engines
+// see how the Library pages relate to each other and to Pricing.
+import { guides, related, guideHref } from '../data/guides';
+interface Props { current: string }
+const { current } = Astro.props;
+const picks = (related[current] ?? [])
+  .map((slug) => guides.find((g) => g.slug === slug))
+  .filter((g): g is (typeof guides)[number] => Boolean(g));
+---
+{picks.length > 0 && (
+  <div class="container">
+    <section class="section keep-reading">
+      <h2 class="section-title">Keep <span class="gold-text">Reading.</span></h2>
+      <div class="grid-3">
+        {picks.map((g) => (
+          <a href={guideHref(g.slug)} class="card top-gold lift case-card">
+            <span class="eyebrow">Guide</span>
+            <h3>{g.name}</h3>
+            <p>{g.desc}</p>
+            <span class="case-card-link">Read the Guide →</span>
+          </a>
+        ))}
+      </div>
+      <p class="keep-reading-more">
+        <a href="/sample-memo/">See a sample monthly report</a> · <a href="/pricing/">How pricing works</a> · <a href="/the-library/">All guides</a>
+      </p>
+    </section>
+  </div>
+)}
