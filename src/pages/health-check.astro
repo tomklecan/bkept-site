@@ -1,0 +1,208 @@
+---
+// Books Health Check: a 10-question self-assessment with an instant score.
+// Results show on the page right away (no email required). Visitors can then
+// ask for a copy plus Tom's notes, which arrives as a Netlify form submission.
+import Base from '../layouts/Base.astro';
+import CallBand from '../components/CallBand.astro';
+import { site } from '../data/site';
+
+const areas = [
+  { key: 'current', name: 'Up to Date' },
+  { key: 'accurate', name: 'Accurate' },
+  { key: 'reporting', name: 'Reporting' },
+  { key: 'routine', name: 'Routine' },
+];
+
+// fix: shown in the results when the answer is "no" or "not sure".
+const questions = [
+  { area: 'current', q: 'Are your books recorded through the end of last month?', fix: 'Catch the books up to last month end before anything else. Every later step depends on it.' },
+  { area: 'current', q: 'Has every bank, credit card and loan account been reconciled in the last 60 days?', fix: 'Reconcile each account to its statement. Unreconciled accounts are where missing and duplicate transactions hide.' },
+  { area: 'current', q: 'Are business and personal spending kept in separate accounts?', fix: 'Move business spending to business-only accounts, and record past personal charges as owner draws.' },
+  { area: 'accurate', q: 'Are "Uncategorized" and "Ask My Accountant" balances at or near zero?', fix: 'Clear the uncategorized and suspense accounts. Large balances there mean the P&L is incomplete.' },
+  { area: 'accurate', q: 'Do your loans, vehicles and equipment appear on your Balance Sheet at the right amounts?', fix: 'Set up loan and asset schedules so payments are split between principal and interest and balances match lender statements.' },
+  { area: 'accurate', q: 'Did your tax preparer finish last year\'s return without major adjustments?', fix: 'Ask your CPA for last year\'s adjusting entries and post them, so this year starts from the filed numbers.' },
+  { area: 'reporting', q: 'Do you receive a Profit and Loss and Balance Sheet on a set date each month?', fix: 'Put the books on a monthly close with a fixed date, such as the 10th, so reports arrive while they are still useful.' },
+  { area: 'reporting', q: 'Do you trust the numbers enough to make a decision from them?', fix: 'Ask for a short written summary with each month\'s reports: what changed, what is unusual and what needs a decision.' },
+  { area: 'routine', q: 'Does one person own the books, on a regular schedule, with someone reviewing the work?', fix: 'Give the books one owner and a review step. Books kept as a side task tend to slide during busy months.' },
+  { area: 'routine', q: 'Could you hand a lender or your CPA current financials within a week?', fix: 'Aim to have every month closed and reconciled within ten days of month end, so a request never turns into a project.' },
+];
+---
+<Base title="Books Health Check: Free 2-Minute Bookkeeping Self-Assessment" description="Ten yes-or-no questions that score how current, accurate and reliable your small business books are, with a plain-language list of what to fix first.">
+  <div class="container">
+    <section class="hero hero-full hero-center">
+      <span class="eyebrow boxed">Free · 2 Minutes</span>
+      <h1>Books Health <span class="gold-text">Check.</span></h1>
+      <p class="lead">Ten questions about how your books are kept. You get a score right away, plus a plain list of what to fix first. No email needed.</p>
+    </section>
+
+    <form id="hc-quiz" class="hc-quiz" novalidate>
+      {questions.map((item, i) => (
+        <fieldset class="hc-q card" data-area={item.area} data-fix={item.fix}>
+          <legend><span class="hc-num">{String(i + 1).padStart(2, '0')}</span>{item.q}</legend>
+          <div class="hc-opts">
+            <label><input type="radio" name={`q${i}`} value="2" required /> <span>Yes</span></label>
+            <label><input type="radio" name={`q${i}`} value="1" /> <span>Not sure</span></label>
+            <label><input type="radio" name={`q${i}`} value="0" /> <span>No</span></label>
+          </div>
+        </fieldset>
+      ))}
+      <p class="hc-error" id="hc-error" role="alert" hidden>Please answer every question. The ones left are highlighted.</p>
+      <div class="hc-submit"><button type="submit" class="btn">See My Score</button></div>
+    </form>
+
+    <section id="hc-results" class="hc-results" hidden aria-live="polite">
+      <div class="hc-score card top-gold">
+        <span class="eyebrow">Your Score</span>
+        <p class="hc-big"><span id="hc-points">0</span><span class="hc-of">/ 20</span></p>
+        <h2 id="hc-band">&nbsp;</h2>
+        <p id="hc-summary" class="lead"></p>
+        <div class="hc-areas">
+          {areas.map((a) => (
+            <div class="hc-area" data-area={a.key}>
+              <span class="hc-area-name">{a.name}</span>
+              <span class="hc-bar"><span class="hc-fill"></span></span>
+              <span class="hc-area-pts"></span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="hc-fixes">
+        <h2 class="group-title">What to Fix First</h2>
+        <ol id="hc-fixlist"></ol>
+        <p id="hc-nofix" class="muted" hidden>Nothing flagged. Keep the routine going, and revisit this check each quarter.</p>
+        <p id="hc-next" class="hc-next"></p>
+        <div class="hc-actions">
+          <a href={site.introCallUrl} class="btn btn-gold" target="_blank" rel="noopener">Book a 20-Minute Call</a>
+          <button type="button" class="btn btn-outline" id="hc-restart">Start Over</button>
+        </div>
+      </div>
+
+      <div class="hc-send card">
+        <h2>Want a copy, with notes from Tom?</h2>
+        <p class="muted">We'll email your results with a few lines from Tom on where he would start. No newsletter, and no automated sequence.</p>
+        <form class="form" id="hc-send" name="health-check" method="POST" action="/health-check/" data-netlify="true" netlify-honeypot="company_website">
+          <input type="hidden" name="form-name" value="health-check" />
+          <input type="hidden" name="score" />
+          <input type="hidden" name="result" />
+          <input type="hidden" name="answers" />
+          <p class="hp"><label>Leave this empty <input name="company_website" tabindex="-1" autocomplete="off" /></label></p>
+          <div class="form-row">
+            <div class="field"><label for="hc-name">Your name</label><input id="hc-name" name="name" autocomplete="name" required /></div>
+            <div class="field"><label for="hc-email">Email</label><input id="hc-email" name="email" type="email" autocomplete="email" required /></div>
+          </div>
+          <div class="field"><label for="hc-business">Business name (optional)</label><input id="hc-business" name="business" autocomplete="organization" /></div>
+          <button type="submit" class="btn">Send My Results</button>
+        </form>
+        <p id="hc-sent" class="hc-sent" hidden>Thanks. Tom will email your results and notes within {site.responseTime}.</p>
+      </div>
+    </section>
+
+    <p class="muted small-note hc-note">This check is general information to help owners assess their books. It is not a review of your records.</p>
+  </div>
+  <CallBand title="Rather talk it through?" text="A 20-minute call with Tom. Bring your score, and we'll tell you plainly what it would take to get the books where they should be." />
+</Base>
+
+<script>
+  declare const plausible: ((e: string, o?: { props: Record<string, string> }) => void) | undefined;
+  const track = (name: string, props: Record<string, string>) => { try { plausible?.(name, { props }); } catch {} };
+
+  const bands = [
+    { min: 17, name: 'Well Kept.', summary: 'Your books are current, reconciled and on a routine. The work now is keeping it that way and getting more from the numbers.', next: '<a href="/the-library/month-end-close/">See what a full monthly close includes</a> to check nothing is being skipped.' },
+    { min: 11, name: 'Needs a Tune-Up.', summary: 'The basics are mostly there, but a few gaps mean the reports may not be telling you the whole story. These are usually quick to fix.', next: 'Start with the items above. <a href="/the-library/month-end-close/">The month-end close guide</a> explains the routine that keeps them fixed.' },
+    { min: 0, name: 'Time for a Cleanup.', summary: 'Several core pieces are missing or uncertain, so the numbers are hard to rely on for taxes, lenders or decisions. A structured cleanup, then a monthly routine, is the usual path.', next: '<a href="/the-library/books-need-cleanup/">Read what a cleanup involves</a>, or <a href="/the-library/year-end-cleanup/">the year-end cleanup guide</a> if your CPA is waiting.' },
+  ];
+
+  const quiz = document.getElementById('hc-quiz') as HTMLFormElement;
+  const results = document.getElementById('hc-results') as HTMLElement;
+  const err = document.getElementById('hc-error') as HTMLElement;
+  const sendForm = document.getElementById('hc-send') as HTMLFormElement;
+  const qs = [...quiz.querySelectorAll<HTMLFieldSetElement>('.hc-q')];
+  let started = false;
+
+  quiz.addEventListener('change', (e) => {
+    const fs = (e.target as HTMLElement).closest('.hc-q');
+    fs?.classList.remove('hc-missing');
+    if (!started) { started = true; track('Health Check Started', { page: location.pathname }); }
+  });
+
+  quiz.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const answers = qs.map((fs) => fs.querySelector<HTMLInputElement>('input:checked'));
+    const missing = qs.filter((_, i) => !answers[i]);
+    qs.forEach((fs) => fs.classList.toggle('hc-missing', missing.includes(fs)));
+    err.hidden = missing.length === 0;
+    if (missing.length) { missing[0].scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+
+    const pts = answers.map((a) => Number(a!.value));
+    const total = pts.reduce((s, n) => s + n, 0);
+    const band = bands.find((b) => total >= b.min)!;
+
+    document.getElementById('hc-points')!.textContent = String(total);
+    document.getElementById('hc-band')!.textContent = band.name;
+    document.getElementById('hc-summary')!.textContent = band.summary;
+    document.getElementById('hc-next')!.innerHTML = band.next;
+
+    // Per-area bars
+    document.querySelectorAll<HTMLElement>('.hc-area').forEach((row) => {
+      const idx = qs.map((fs, i) => (fs.dataset.area === row.dataset.area ? i : -1)).filter((i) => i >= 0);
+      const got = idx.reduce((s, i) => s + pts[i], 0);
+      const max = idx.length * 2;
+      (row.querySelector('.hc-fill') as HTMLElement).style.width = `${(got / max) * 100}%`;
+      row.querySelector('.hc-area-pts')!.textContent = `${got}/${max}`;
+    });
+
+    // Fix list: "no" answers first, then "not sure"
+    const list = document.getElementById('hc-fixlist')!;
+    list.innerHTML = '';
+    const flagged = qs.map((fs, i) => ({ fs, p: pts[i] })).filter((x) => x.p < 2).sort((a, b) => a.p - b.p);
+    flagged.forEach(({ fs, p }) => {
+      const li = document.createElement('li');
+      const tag = document.createElement('span');
+      tag.className = 'hc-tag' + (p === 0 ? ' hc-tag-no' : '');
+      tag.textContent = p === 0 ? 'No' : 'Not sure';
+      li.append(tag, document.createTextNode(' ' + (fs.dataset.fix ?? '')));
+      list.append(li);
+    });
+    document.getElementById('hc-nofix')!.hidden = flagged.length > 0;
+
+    // Fill the hidden fields for the "send me a copy" form
+    const labels = ['No', 'Not sure', 'Yes'];
+    (sendForm.elements.namedItem('score') as HTMLInputElement).value = `${total}/20`;
+    (sendForm.elements.namedItem('result') as HTMLInputElement).value = band.name;
+    (sendForm.elements.namedItem('answers') as HTMLInputElement).value = qs
+      .map((fs, i) => `${i + 1}. ${fs.querySelector('legend')!.textContent!.replace(/^\d+/, '').trim()} ${labels[pts[i]]}`)
+      .join('\n');
+
+    quiz.hidden = true;
+    results.hidden = false;
+    results.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    track('Health Check Completed', { result: band.name });
+  });
+
+  document.getElementById('hc-restart')!.addEventListener('click', () => {
+    quiz.reset();
+    qs.forEach((fs) => fs.classList.remove('hc-missing'));
+    results.hidden = true;
+    quiz.hidden = false;
+    quiz.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  sendForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!sendForm.reportValidity()) return;
+    const btn = sendForm.querySelector('button')!;
+    btn.disabled = true;
+    try {
+      const body = new URLSearchParams(new FormData(sendForm) as unknown as Record<string, string>).toString();
+      const res = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body });
+      if (!res.ok) throw new Error(String(res.status));
+      sendForm.hidden = true;
+      document.getElementById('hc-sent')!.hidden = false;
+      track('Health Check Sent', { result: (sendForm.elements.namedItem('result') as HTMLInputElement).value });
+    } catch {
+      btn.disabled = false;
+      sendForm.submit(); // fall back to a normal post
+    }
+  });
+</script>
