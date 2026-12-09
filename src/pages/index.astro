@@ -2,17 +2,13 @@
 import Base from '../layouts/Base.astro';
 import Credentials from '../components/Credentials.astro';
 import MemoPreview from '../components/graphics/MemoPreview.astro';
-import CadenceChart from '../components/graphics/CadenceChart.astro';
-import MonthRuler from '../components/graphics/MonthRuler.astro';
 import Spot from '../components/graphics/Spot.astro';
 import Icon from '../components/Icon.astro';
-import Pathways from '../components/Pathways.astro';
+import Services from '../components/Services.astro';
 import Founder from '../components/Founder.astro';
-import ServiceDetail from '../components/ServiceDetail.astro';
 import Testimonials from '../components/Testimonials.astro';
 import CallBand from '../components/CallBand.astro';
 import WhoWeServe from '../components/WhoWeServe.astro';
-import CaseTeaser from '../components/CaseTeaser.astro';
 import Faq from '../components/Faq.astro';
 import { site } from '../data/site';
 
@@ -31,25 +27,6 @@ const schema = {
   sameAs: [site.linkedin],
 };
 
-const pains = [
-  ['It gets done in bursts.', 'The books are caught up when someone finds a free weekend, then slide again until the next one.'],
-  ['There is no set cadence.', 'No monthly close date, no reconciliation schedule, and no one checking that the work was done.'],
-  ['Approvals happen from memory.', 'Bills get paid and expenses get coded without a review step or a record of who signed off.'],
-  ['Nobody reviews the numbers.', 'Reports exist, but no one sits down each month to ask what they say about the business.'],
-];
-
-const shifts = [
-  ['calendar', 'A fixed calendar', 'Reconciliations, the monthly close and your review happen on set dates, every month, whether or not it is a busy one.'],
-  ['shield', 'Someone to answer to', 'An outside firm holds the process to its standards and deadlines, and holds everyone who feeds it, owners included.'],
-  ['ripple', 'A ripple effect', 'Once the numbers are current and reviewed, pricing, hiring and cash decisions get sharper across the whole business.'],
-];
-
-const month = [
-  ['By the 4th', 'Accounts reconciled', 'Every bank and card account matched. Anything unclear comes to you as one short list, not a stream of emails.'],
-  ['By the 10th', 'Books closed', 'Your P&L, Balance Sheet and Cash Flow Statement, closed and delivered.'],
-  ['With the close', 'The Kept Memo', 'One page each month: your key figures, where every account reconciliation stands, and the points that need your attention.'],
-  ['Every month', 'A 1:1 review', 'Dedicated time with Tom to walk through the numbers and line them up with your plans.'],
-];
 ---
 <Base schema={schema}>
   <div class="container">
@@ -81,8 +58,8 @@ const month = [
           <Spot kind="business" />
           <span class="tag">For Business</span>
           <h3>Business Accounting</h3>
-          <p>Bookkeeping, single functions like AP/AR or payroll, and one-time setups or cleanups for owner-led businesses, closed and reported by the 10th.</p>
-          <a href="#service-gateway" class="btn btn-outline btn-block">See Business Services ↓</a>
+          <p>Kept Services every month and Concierge projects when something needs to be set up or fixed, for owner-led businesses. Books closed and reported by the 10th.</p>
+          <a href="#services" class="btn btn-outline btn-block">See Business Services ↓</a>
         </div>
         <div class="card top-ink card-center">
           <Spot kind="private" />
@@ -94,58 +71,8 @@ const month = [
       </div>
     </section>
 
-    <Pathways />
+    <Services />
     <div class="band band-cream"><WhoWeServe /></div>
-
-    <section class="section" id="sound-familiar">
-      <div class="section-head">
-        <span class="eyebrow boxed">Sound Familiar?</span>
-        <h2 class="section-title">Not a <span class="gold-text">Side Task.</span></h2>
-        <p class="lead">In most small businesses, the books are kept by someone already stretched thin: the owner, an office manager, a part-time hire. It gets done, eventually. But without a cadence or a standard, it stays an afterthought.</p>
-      </div>
-      <ul class="pain-list">
-        {pains.map(([k, v]) => <li><div><strong>{k}</strong><span>{v}</span></div></li>)}
-      </ul>
-
-      <CadenceChart />
-
-      <div class="section-head" style="margin-top:70px;">
-        <h3 class="section-title">A Higher <span class="gold-text">Standard.</span></h3>
-        <p class="lead">When an independent firm runs your accounting, it stops being a chore someone squeezes in and becomes a real function of the business, with deliverables, deadlines and accountability.</p>
-      </div>
-      <div class="grid-3">
-        {shifts.map(([ic, k, v]) => (
-          <div class="card top-gold">
-            <span class="gfx-icon-tile"><Icon name={ic as any} class="icon" /></span>
-            <h4>{k}</h4>
-            <p>{v}</p>
-          </div>
-        ))}
-      </div>
-    </section>
-
-
-    <section class="section band band-ink" id="every-month">
-      <div class="section-head">
-        <span class="eyebrow boxed">The Monthly Retainer</span>
-        <h2 class="section-title">What to <span class="gold-text">Expect.</span></h2>
-        <p class="lead">A fixed fee, a fixed calendar, and one person accountable for getting it done. Your books stay in your own QuickBooks, in your name.</p>
-      </div>
-      <MonthRuler />
-      <div class="month">
-        {month.map(([day, title, desc]) => (
-          <div class="card top-gold">
-            <span class="day">{day}</span>
-            <h4>{title}</h4>
-            <p>{desc}</p>
-          </div>
-        ))}
-      </div>
-      <div class="cta-row">
-        <a href="/sample-memo/" class="btn btn-gold">See a Sample Memo</a>
-        <a href="/pricing/" class="btn btn-outline">See Retainer Pricing →</a>
-      </div>
-    </section>
 
     <section class="section band band-cream" id="how-it-starts">
       <div class="section-head">
@@ -162,8 +89,8 @@ const month = [
         <div class="card">
           <span class="gfx-step-ic"><Icon name="document" class="icon" /></span>
           <span class="when">After the call</span>
-          <h4>A fixed quote</h4>
-          <p>For whatever scope fits: a flat project fee, a monthly retainer, or both. No hourly billing surprises.</p>
+          <h4>A clear quote</h4>
+          <p>For whatever scope fits: a Concierge project, a Kept Services retainer, or both. Projects are fixed price or hourly, your choice.</p>
         </div>
         <div class="card">
           <span class="gfx-step-ic"><Icon name="calendar" class="icon" /></span>
@@ -178,9 +105,7 @@ const month = [
     </section>
 
     <Founder />
-    <div class="band band-ink"><CaseTeaser /></div>
     <Testimonials />
-    <ServiceDetail />
     <div class="band band-cream"><Faq /></div>
   </div>
   <CallBand />
