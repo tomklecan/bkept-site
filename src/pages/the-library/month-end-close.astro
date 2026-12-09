@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import CallBand from '../../components/CallBand.astro';
+import KeepReading from '../../components/KeepReading.astro';
 ---
 <Base title="Month-End Close Process, Explained" article={{ published: '2026-10-13', section: 'Guides' }} description="What a month-end close is, the steps a real close includes, why it should finish by a set date, and what a business owner should receive each month.">
   <div class="container">
@@ -54,7 +55,7 @@ import CallBand from '../../components/CallBand.astro';
         <li><strong>Balance Sheet</strong>, which shows what the business owns, what it owes, and the owner's equity at month end.</li>
         <li><strong>Cash Flow Statement</strong>, which explains why your cash balance changed, including money spent on equipment, loan payments and owner draws that never appear on the Profit and Loss.</li>
       </ul>
-      <p>Reports on their own are easy to file away unread. A good close also includes a plain-language summary: what changed from last month, anything unusual, and any decisions the owner needs to make. That summary is what turns a set of reports into something an owner can act on.</p>
+      <p>Reports on their own are easy to file away unread. A good close also includes a plain-language summary: what changed from last month, anything unusual, and any decisions the owner needs to make. That summary is what turns a set of reports into something an owner can act on. <a href="/sample-memo/">See a sample of the one-page summary we send.</a></p>
 
       <h2>Your Part</h2>
       <p>Once the books are on a regular schedule, the owner's part in the close is small but important.</p>
@@ -74,7 +75,7 @@ import CallBand from '../../components/CallBand.astro';
         <li>Numbers for a past month change after you've already seen them.</li>
         <li>No one can tell you when each account was last reconciled.</li>
       </ul>
-      <p>Any one of these is worth a direct question to whoever keeps your books. Several together usually mean the books need a cleanup before a monthly close can begin.</p>
+      <p>Any one of these is worth a direct question to whoever keeps your books. Several together usually mean the books need a <a href="/the-library/books-need-cleanup/">cleanup</a> before a monthly close can begin.</p>
 
       <h2>Checklist</h2>
       <p>A short version of what a complete close covers each month.</p>
@@ -92,5 +93,6 @@ import CallBand from '../../components/CallBand.astro';
       <p class="muted small-note">This guide is general information about the month-end close. The specific steps and adjustments needed for your business will depend on its size, industry and accounting method.</p>
     </article>
   </div>
+  <KeepReading current="month-end-close" />
   <CallBand title="Want a close you can count on?" text="A 20-minute call with Tom. We'll talk through how your books are kept today and what a monthly close by the 10th would look like for your business." />
 </Base>

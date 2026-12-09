@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import CallBand from '../../components/CallBand.astro';
+import KeepReading from '../../components/KeepReading.astro';
 import MoreCases from '../../components/MoreCases.astro';
 ---
 <Base title="Case Study: QuickBooks Setup for a Contractor" article={{ published: '2026-10-11', section: 'Case Studies' }} description="How an electrical contractor moved from mixed-use credit cards to QuickBooks, and what any business adopting QuickBooks should expect.">
@@ -83,11 +84,12 @@ import MoreCases from '../../components/MoreCases.astro';
         <li><strong>Separate personal from business.</strong> They are treated differently in the books and on the tax return.</li>
         <li><strong>Build the accounts around the work.</strong> Splitting job costs from overhead is what makes the reports useful.</li>
         <li><strong>A truck payment is not one expense.</strong> Interest and principal belong in different places, and the truck itself is an asset that depreciates.</li>
-        <li><strong>Set a schedule.</strong> Regular payables, cash flow reporting, a monthly close and a monthly check-in keep the books right after setup.</li>
+        <li><strong>Set a schedule.</strong> Regular payables, cash flow reporting, a <a href="/the-library/month-end-close/">monthly close</a> and a monthly check-in keep the books right after setup.</li>
       </ul>
       <p class="muted small-note">The client is not named to protect their privacy. Details are drawn from the engagement.</p>
     </article>
   </div>
   <MoreCases current="books-from-scratch" />
+  <KeepReading current="books-from-scratch" />
   <CallBand title="Ready to set up QuickBooks?" text="A 20-minute call with Tom. Tell us how you keep track today, and we'll walk you through what setup would look like for your business." />
 </Base>

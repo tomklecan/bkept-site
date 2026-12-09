@@ -408,6 +408,8 @@ a.link-row:hover { color: var(--gold); padding-left: 5px; }
 .article li { margin-bottom: 8px; }
 .article li::marker { color: var(--gold); }
 .article .case-stats { margin: 20px 0 26px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.article .article-table { margin: 8px 0 26px; }
+.article .article-table td { font-size: .95rem; line-height: 1.55; vertical-align: top; }
 .article .small-note { font-size: .85rem; color: var(--muted); margin-top: 30px; }
 .glance { background: var(--cream); border-top: 4px solid var(--gold); padding: 26px 30px; }
 .glance h2 { font-size: .8rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin: 0 0 14px; }
@@ -428,6 +430,12 @@ a.link-row:hover { color: var(--gold); padding-left: 5px; }
 .case-card .eyebrow { margin-bottom: 6px; }
 .case-card-link { margin-top: auto; padding-top: 10px; font-weight: 700; color: var(--gold); }
 .more-cases { border-top: 1px solid #eee; }
+
+/* "Keep Reading" links at the foot of guides and case studies */
+.keep-reading { border-top: 1px solid #eee; }
+.keep-reading-more { margin-top: 20px; color: var(--muted); }
+.keep-reading-more a { font-weight: 600; }
+@media print { .keep-reading, .more-cases { display: none; } }
 
 /* ---------- Graphics: inline SVG visuals that break up long text ---------- */
 .gfx-kicker { display: block; font-size: .68rem; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); }

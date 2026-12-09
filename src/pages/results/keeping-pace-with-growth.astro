@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import CallBand from '../../components/CallBand.astro';
+import KeepReading from '../../components/KeepReading.astro';
 import MoreCases from '../../components/MoreCases.astro';
 import { caseStudy } from '../../data/caseStudy';
 const stats = caseStudy?.results ?? [];
@@ -10,7 +11,7 @@ const stats = caseStudy?.results ?? [];
     <section class="hero hero-full hero-center">
       <span class="eyebrow boxed">Case Study · E-Commerce</span>
       <h1>Keeping Pace <span class="gold-text">With Growth.</span></h1>
-      <p class="lead">How a drop-ship e-commerce business went from six months behind to daily processing and a regular monthly close.</p>
+      <p class="lead">How a drop-ship e-commerce business went from six months behind to daily processing and a regular <a href="/the-library/month-end-close/">monthly close</a>.</p>
     </section>
 
     <article class="article">
@@ -73,5 +74,6 @@ const stats = caseStudy?.results ?? [];
     </article>
   </div>
   <MoreCases current="keeping-pace-with-growth" />
+  <KeepReading current="keeping-pace-with-growth" />
   <CallBand title="Growing faster than your books?" text="A 20-minute call with Tom. Tell us where the books stand today, and we'll show you what the first three months could look like." />
 </Base>
