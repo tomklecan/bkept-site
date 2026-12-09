@@ -1,0 +1,12 @@
+---
+// Small banner pointing to the Books Health Check.
+interface Props { title?: string; text?: string }
+const { title = 'Books Health Check', text = 'Ten questions, two minutes. Get a score and a plain list of what to fix first.' } = Astro.props;
+---
+<aside class="hc-promo">
+  <div>
+    <h3>{title}</h3>
+    <p>{text}</p>
+  </div>
+  <a href="/health-check/" class="btn">Take the Check</a>
+</aside>

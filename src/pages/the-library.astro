@@ -4,6 +4,7 @@ import Icon from '../components/Icon.astro';
 import { media } from '../data/media';
 import CallBand from '../components/CallBand.astro';
 import { guides, guideHref } from '../data/guides';
+import HealthCheckPromo from '../components/HealthCheckPromo.astro';
 
 
 const groups = [
@@ -27,6 +28,7 @@ const groups = [
       <p class="lead">Guides, financial models, standard operating procedures, and calculators. Designed to bring immediate clarity to your back-office.</p>
     </section>
     <section class="section">
+      <HealthCheckPromo title="Not sure where to start?" text="Take the free Books Health Check: ten questions, a score, and a plain list of what to fix first." />
       <h2 class="group-title">Guides</h2>
       <div class="grid-3">
         {guides.map((i) => (
