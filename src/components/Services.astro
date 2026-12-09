@@ -1,0 +1,79 @@
+---
+// Homepage services section: Kept Services (monthly retainer) and Concierge Services (one-time projects).
+// Prices come from src/data/pricing.ts so they always match /pricing/.
+import { fromPrice, projectFrom, usd } from '../data/pricing';
+import { site } from '../data/site';
+
+const keptBase = [
+  ['Bank & Credit Card Feed Management', 'Every transaction coded and every bank and credit card account reconciled.'],
+  ['Monthly Financial Reports', 'Your P&L, Balance Sheet and Cash Flow Statement, closed by the 10th and summed up in a one-page Kept Memo.'],
+];
+
+const keptAddOns = [
+  ['Accounts Payable & Receivable', 'Bills paid on schedule. Invoices sent, payments matched and collections followed up.'],
+  ['Cash Management', 'Your cash position tracked, with a rolling view of what is coming in and going out.'],
+  ['Sales Tax Management', 'Sales tax monitored and filed in every state where you owe it.'],
+  ['FP&A', 'Budgets, forecasts and a monthly look at margins and trends, reviewed with you.'],
+  ['Banking', 'Help with your bank: new accounts, payment approvals and the reports your lender asks for.'],
+];
+
+const concierge = [
+  ['QuickBooks Implementations', 'A new QuickBooks Online build, or a move from Desktop or another system.'],
+  ['Function Management', 'One function built or reset, like AP, AR or the month-end close, then handed to your team or kept monthly.'],
+  ['Catch-Up & Cleanup', 'Months or years of missing or miscoded books brought current and ready for your CPA.'],
+  ['Vendor List Projects', 'Duplicate and inactive vendors cleared out, W-9s collected and 1099 details ready.'],
+];
+---
+<section class="section" id="services">
+  <div class="section-head">
+    <span class="eyebrow boxed">Our Services</span>
+    <h2 class="section-title">What We <span class="gold-text">Do.</span></h2>
+    <p class="lead">Monthly work, one-time projects, or both. Most clients start with a Concierge project, then move into Kept Services once the books are clean.</p>
+  </div>
+
+  <div class="tracks">
+    <div class="track card top-gold">
+      <div class="track-head">
+        <span class="tag">Monthly Retainer</span>
+        <h2>Kept Services</h2>
+        <p>Your books kept current and closed every month, for one fixed monthly fee.</p>
+      </div>
+      <div class="tier">
+        <div><div class="tier-name">Base Fee</div><div class="tier-details">Every retainer starts here.</div></div>
+        <div class="tier-price">From {usd(fromPrice)}<span>/mo</span></div>
+      </div>
+      <h3 class="subhead-rule">Every Month</h3>
+      <ul class="def-list">
+        {keptBase.map(([k, v]) => <li><strong>{k}</strong> {v}</li>)}
+      </ul>
+      <p style="margin:-25px 0 30px;"><a href="/sample-memo/" style="color:var(--gold); font-weight:700; font-size:.9rem;">See a sample Kept Memo →</a></p>
+      <h3 class="subhead-rule">Add-Ons</h3>
+      <ul class="def-list">
+        {keptAddOns.map(([k, v]) => <li><strong>{k}</strong> {v}</li>)}
+      </ul>
+      <p class="note-box">Add-ons are scoped to your business and quoted on the intro call. Other functions, like compliance monitoring and expense management, on request.</p>
+    </div>
+
+    <div class="track card top-ink">
+      <div class="track-head">
+        <span class="tag">One-Time Projects</span>
+        <h2>Concierge Services</h2>
+        <p>Defined projects to set up, fix or reset part of your accounting. Fixed price or hourly, your choice.</p>
+      </div>
+      <div class="tier">
+        <div><div class="tier-name">Projects</div><div class="tier-details">Scoped on a short call.</div></div>
+        <div class="tier-price">From {usd(projectFrom)}</div>
+      </div>
+      <h3 class="subhead-rule ink">Projects We Take On</h3>
+      <ul class="def-list ink">
+        {concierge.map(([k, v]) => <li><strong>{k}</strong> {v}</li>)}
+      </ul>
+      <p class="note-box">Chart of accounts setups, software implementations and one-time financial analysis too. If it is not listed, ask.</p>
+    </div>
+  </div>
+
+  <div class="cta-row" style="margin-top:0;">
+    <a href={site.introCallUrl} class="btn" target="_blank" rel="noopener">Book a 20-Minute Call</a>
+    <a href="/pricing/" class="btn btn-outline">See Pricing →</a>
+  </div>
+</section>
