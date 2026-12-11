@@ -1,5 +1,5 @@
 ---
-// Homepage services section: Kept Services (monthly retainer) and Concierge Services (one-time projects).
+// Homepage services section: Kept Services (monthly retainer) and Project Services (one-time projects).
 // Prices come from src/data/pricing.ts so they always match /pricing/.
 import { fromPrice, projectFrom, usd } from '../data/pricing';
 import { site } from '../data/site';
@@ -17,7 +17,7 @@ const keptAddOns = [
   ['Banking', 'Help with your bank: new accounts, payment approvals and the reports your lender asks for.'],
 ];
 
-const concierge = [
+const projects = [
   ['QuickBooks Implementations', 'A new QuickBooks Online build, or a move from Desktop or another system.'],
   ['Function Management', 'One function built or reset, like AP, AR or the month-end close, then handed to your team or kept monthly.'],
   ['Catch-Up & Cleanup', 'Months or years of missing or miscoded books brought current and ready for your CPA.'],
@@ -28,7 +28,7 @@ const concierge = [
   <div class="section-head">
     <span class="eyebrow boxed">Our Services</span>
     <h2 class="section-title">What We <span class="gold-text">Do.</span></h2>
-    <p class="lead">Monthly work, one-time projects, or both. Most clients start with a Concierge project, then move into Kept Services once the books are clean.</p>
+    <p class="lead">Monthly work, one-time projects, or both. Most clients start with a one-time project, then move into Kept Services once the books are clean.</p>
   </div>
 
   <div class="tracks">
@@ -57,7 +57,7 @@ const concierge = [
     <div class="track card top-ink">
       <div class="track-head">
         <span class="tag">One-Time Projects</span>
-        <h2>Concierge Services</h2>
+        <h2>Project Services</h2>
         <p>Defined projects to set up, fix or reset part of your accounting. Fixed price or hourly, your choice.</p>
       </div>
       <div class="tier">
@@ -66,7 +66,7 @@ const concierge = [
       </div>
       <h3 class="subhead-rule ink">Projects We Take On</h3>
       <ul class="def-list ink">
-        {concierge.map(([k, v]) => <li><strong>{k}</strong> {v}</li>)}
+        {projects.map(([k, v]) => <li><strong>{k}</strong> {v}</li>)}
       </ul>
       <p class="note-box">Chart of accounts setups, software implementations and one-time financial analysis too. If it is not listed, ask.</p>
     </div>
